@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVALYN AI Case Study | Syeda Suhasana — AI Engineer</title>
+  <meta name="description" content="Technical case study of EVALYN AI: LLM evaluation, trace exploration, faithfulness and relevance metrics, AI red teaming, and CI/CD quality gates.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#0058BE',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#2170E4',
+        'light-on-secondary-container': '#FEFCFF',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-inverse-primary': '#D2BBFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006C49',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#6FFBBE',
+        'light-on-success-container': '#002113',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#ADC6FF',
+        'dark-on-secondary': '#002E6A',
+        'dark-secondary-container': '#0566D9',
+        'dark-on-secondary-container': '#E6ECFF',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131316',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#131316',
+        'dark-surface-dim': '#131316',
+        'dark-surface-bright': '#39393C',
+        'dark-surface-container-lowest': '#0E0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-surface-container-highest': '#353438',
+        'dark-on-surface': '#E4E1E6',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E4E1E6',
+        'dark-inverse-on-surface': '#303033',
+        'dark-inverse-primary': '#732EE4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#4EDEA3',
+        'dark-on-success': '#003824',
+        'dark-success-container': '#005236',
+        'dark-on-success-container': '#6FFBBE',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-tech-grid {
+      background-image: linear-gradient(to right, rgba(149, 141, 161, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(149, 141, 161, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .bg-hero-ambient {
+      background-image:
+        radial-gradient(60% 50% at 15% 15%, rgba(0, 108, 73, 0.14), transparent 70%),
+        radial-gradient(45% 45% at 85% 25%, rgba(99, 14, 212, 0.10), transparent 70%),
+        linear-gradient(to right, rgba(149, 141, 161, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(149, 141, 161, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes archEdgeFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .hero-enter {
+      animation: fadeSlideUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-delay-1 { animation-delay: 60ms; }
+    .arch-edge-flow {
+      stroke-dasharray: 6 6;
+      animation: archEdgeFlow 1.4s linear infinite;
+    }
+    .card-elevate {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .card-elevate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-success-container selection:text-light-on-success-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Contextual Detail Header -->
+  <header class="sticky top-0 z-50 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md">
+    <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a href="../portfolio-home/PortfolioHome.html#projects" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Portfolio</span>
+        </a>
+        <span class="hidden sm:inline text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">/</span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">EVALYN AI — Case Study</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-success dark:focus-visible:ring-dark-success">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="https://github.com/SyedaSana01/evalyn" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs h-9 px-gutter-md rounded bg-light-success dark:bg-dark-success text-light-on-success dark:text-dark-on-success font-label text-label-md hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap">
+          <span>GitHub</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Case Study Hero -->
+    <section class="relative bg-hero-ambient border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md max-w-3xl hero-enter">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-success dark:text-dark-success">CASE STUDY 03 // LLM EVALUATION &amp; OBSERVABILITY PLATFORM</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface">
+            EVALYN AI
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+            A comprehensive platform designed to evaluate, monitor, and improve the reliability of LLM-powered applications through automated tracing, regression detection, and CI/CD quality gates.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a href="https://github.com/SyedaSana01/evalyn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded bg-light-success dark:bg-dark-success text-light-on-success dark:text-dark-on-success font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span>View Repository on GitHub</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            </a>
+            <a href="../contact-consultation/ContactConsultation.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span>Discuss LLM Reliability</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md hero-enter hero-delay-1">
+          <div class="p-gutter-md rounded-lg bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">METRICS</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Faithfulness &amp; RAG</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OBSERVABILITY</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Trace &amp; Token Spans</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SAFETY</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">AI Red Teaming</p>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container/90 dark:bg-dark-surface-container/90 border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RELEASE</span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">CI/CD Quality Gates</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & Constraints -->
+    <section class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-success dark:text-dark-success">01 // THE ENGINEERING PROBLEM</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Why Prompt Changes Silently Break Production</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Non-deterministic LLM outputs make traditional unit tests insufficient. Without structured traces and automated evaluation gates, teams ship regressions in grounding, latency, and token cost.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-warning dark:text-dark-warning">RISK 01</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Silent Hallucinations</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">Models can generate fluent responses that contradict retrieved context unless faithfulness is continuously scored.</p>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-warning dark:text-dark-warning">RISK 02</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Prompt &amp; Model Drift</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">Tweaking a system prompt for one edge case frequently degrades answer relevance or context recall elsewhere.</p>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-warning dark:text-dark-warning">RISK 03</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Token &amp; Latency Spikes</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">Without span-level token intelligence, teams cannot pinpoint which retrieval or prompt step drives cost.</p>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-warning dark:text-dark-warning">RISK 04</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Adversarial Exposure</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">Prompt injection and boundary-pushing inputs require proactive AI red-teaming before release.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Evaluation Lifecycle & Sample Telemetry -->
+    <section class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-success dark:text-dark-success">02 // EVALUATION &amp; TELEMETRY LIFECYCLE</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Interactive Pipeline &amp; Quality Gate Inspector</h2>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-1 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-mono text-mono-sm">
+            <span>Sample Telemetry Data</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-6 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container bg-tech-grid border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-center">
+            <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">EVALUATION LIFECYCLE</span>
+              <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">CLICK STAGE TO INSPECT</span>
+            </div>
+
+            <button type="button" data-estage="traces" class="e-stage-btn p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-success dark:border-dark-success text-left">
+              <p class="font-mono text-mono-sm text-light-success dark:text-dark-success">01 // TELEMETRY</p>
+              <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Trace Capture &amp; Token Intelligence</p>
+            </button>
+
+            <svg class="hidden sm:block w-full h-8 text-light-success dark:text-dark-success" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 200 0 L 200 12 L 100 12 L 100 32" fill="none" stroke="currentColor" stroke-width="1.5" class="arch-edge-flow"></path>
+              <path d="M 200 0 L 200 12 L 300 12 L 300 32" fill="none" stroke="currentColor" stroke-width="1.5" class="arch-edge-flow"></path>
+            </svg>
+            <div class="sm:hidden flex justify-center py-1" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success">south</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" data-estage="metrics" class="e-stage-btn p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left">
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">02 // SCORING</p>
+                <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">RAG &amp; Hallucination Engine</p>
+              </button>
+              <button type="button" data-estage="prompts" class="e-stage-btn p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left">
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">03 // BENCHMARKS</p>
+                <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Prompt &amp; Dataset Experiments</p>
+              </button>
+            </div>
+
+            <svg class="hidden sm:block w-full h-8 text-light-success dark:text-dark-success" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 100 0 L 100 18 L 200 18 L 200 32" fill="none" stroke="currentColor" stroke-width="1.5" class="arch-edge-flow"></path>
+              <path d="M 300 0 L 300 18 L 200 18 L 200 32" fill="none" stroke="currentColor" stroke-width="1.5" class="arch-edge-flow"></path>
+            </svg>
+            <div class="sm:hidden flex justify-center py-1" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success">south</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" data-estage="redteam" class="e-stage-btn p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left">
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">04 // ADVERSARIAL</p>
+                <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">AI Red Teaming</p>
+              </button>
+              <button type="button" data-estage="gates" class="e-stage-btn p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left">
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">05 // DEPLOYMENT</p>
+                <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">CI/CD Quality Gates</p>
+              </button>
+            </div>
+          </div>
+
+          <div id="evalyn-inspector" class="lg:col-span-6 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">STAGE INSPECTOR // 01 TRACE CAPTURE</span>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <strong>Responsibility:</strong> Captures structured execution spans covering prompts, retrieved contexts, model responses, latency, and token usage.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <strong>Observability Value:</strong> Gives engineers reproducible trace exploration to diagnose non-deterministic LLM behavior and cost drivers.
+            </p>
+            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample Faithfulness</p>
+                <p class="font-headline text-title-lg text-light-success dark:text-dark-success tabular-nums">0.94</p>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample Gate Status</p>
+                <p class="font-headline text-title-lg text-light-success dark:text-dark-success">PASS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Architectural Decisions -->
+    <section class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-success dark:text-dark-success">03 // ARCHITECTURAL DECISIONS</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Reliability &amp; Evaluation Architecture</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="card-elevate p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">DECISION 01 // RAG METRICS</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Multi-Dimensional Scoring</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Separately evaluates faithfulness, answer relevance, context precision, context recall, and hallucination risk so retrieval failures are isolated from generation failures.
+            </p>
+          </article>
+
+          <article class="card-elevate p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">DECISION 02 // EXPERIMENTS</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Prompt Versioning &amp; Benchmarking</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Pairs versioned prompts with curated evaluation datasets and experiment tracking so teams compare candidate models and prompt optimizations objectively.
+            </p>
+          </article>
+
+          <article class="card-elevate p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">DECISION 03 // SAFETY</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Integrated AI Red Teaming</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Embeds adversarial probing directly into the evaluation lifecycle to catch prompt-injection vulnerabilities and policy violations before deployment.
+            </p>
+          </article>
+
+          <article class="card-elevate p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">DECISION 04 // CI/CD</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Automated Release Quality Gates</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Converts evaluation thresholds into pass/fail CI/CD quality gates, blocking regressions automatically when scores drop below release baselines.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities & Navigation -->
+    <section>
+      <div class="max-w-[1200px] mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-success dark:text-dark-success">DOCUMENTED CAPABILITIES</span>
+          <ul class="list-disc pl-5 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <li>Faithfulness, answer relevance, context precision &amp; recall</li>
+            <li>Hallucination risk assessment, trace exploration &amp; telemetry</li>
+            <li>Prompt versioning, optimization, benchmarking &amp; AI red teaming</li>
+            <li>Dataset/experiment management, token intelligence &amp; CI/CD gates</li>
+          </ul>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-success dark:text-dark-success">SYSTEM OUTCOME</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Enables engineering teams to detect regressions, benchmark prompt and model variants, and enforce automated release quality gates.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../portfolio-home/PortfolioHome.html#projects" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span>Back to All Projects</span>
+            </a>
+            <a href="../contact-consultation/ContactConsultation.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-success dark:bg-dark-success text-light-on-success dark:text-dark-on-success font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+              <span>Discuss This Architecture</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant py-gutter-lg">
+    <div class="max-w-[1200px] mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 Syeda Suhasana • Bengaluru, India</p>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AI Engineer • Agentic AI • LLM Systems</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var toggleBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      try {
+        var saved = localStorage.getItem('portfolio_theme');
+        if (saved === 'light') {
+          html.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+        }
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var isDark = html.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          try {
+            localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      var eStages = {
+        traces: {
+          title: 'STAGE INSPECTOR // 01 TRACE CAPTURE',
+          resp: 'Captures structured execution spans covering prompts, retrieved contexts, model responses, latency, and token usage.',
+          val: 'Gives engineers reproducible trace exploration to diagnose non-deterministic LLM behavior and cost drivers.',
+          m1Label: 'Sample Faithfulness',
+          m1Val: '0.94',
+          m2Label: 'Sample Gate Status',
+          m2Val: 'PASS'
+        },
+        metrics: {
+          title: 'STAGE INSPECTOR // 02 RAG & HALLUCINATION ENGINE',
+          resp: 'Scores faithfulness, answer relevance, context precision, context recall, and hallucination risk on captured traces.',
+          val: 'Isolates retrieval quality defects from generation quality defects across every pipeline run.',
+          m1Label: 'Sample Relevance',
+          m1Val: '0.91',
+          m2Label: 'Context Precision',
+          m2Val: '0.88'
+        },
+        prompts: {
+          title: 'STAGE INSPECTOR // 03 PROMPT & DATASET EXPERIMENTS',
+          resp: 'Runs versioned prompts against curated evaluation datasets and benchmarks model/prompt variants side by side.',
+          val: 'Replaces ad-hoc prompt tweaking with reproducible experiment comparisons.',
+          m1Label: 'Experiment Mode',
+          m1Val: 'Versioned',
+          m2Label: 'Regression Check',
+          m2Val: 'Active'
+        },
+        redteam: {
+          title: 'STAGE INSPECTOR // 04 AI RED TEAMING',
+          resp: 'Probes LLM endpoints with adversarial and boundary-testing inputs to uncover safety or prompt-injection gaps.',
+          val: 'Surfaces robustness weaknesses before user-facing deployment.',
+          m1Label: 'Probe Coverage',
+          m1Val: 'Adversarial',
+          m2Label: 'Safety Check',
+          m2Val: 'Enforced'
+        },
+        gates: {
+          title: 'STAGE INSPECTOR // 05 CI/CD QUALITY GATES',
+          resp: 'Evaluates release candidates against configured metric thresholds and blocks regressions in CI/CD pipelines.',
+          val: 'Ensures only verified prompt and model changes reach production.',
+          m1Label: 'Gate Enforcement',
+          m1Val: 'Automated',
+          m2Label: 'Release Status',
+          m2Val: 'PASS'
+        }
+      };
+
+      var btns = document.querySelectorAll('.e-stage-btn');
+      var inspector = document.getElementById('evalyn-inspector');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-estage');
+          btns.forEach(function (b) {
+            b.className = 'e-stage-btn p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left';
+          });
+          btn.className = 'e-stage-btn p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-success dark:border-dark-success text-left';
+          var d = eStages[key];
+          if (inspector && d) {
+            inspector.innerHTML =
+              '<span class="font-mono text-mono-sm text-light-success dark:text-dark-success">' + d.title + '</span>' +
+              '<p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><strong>Responsibility:</strong> ' + d.resp + '</p>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong>Observability Value:</strong> ' + d.val + '</p>' +
+              '<div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">' +
+                '<div class="p-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">' +
+                  '<p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + d.m1Label + '</p>' +
+                  '<p class="font-headline text-title-lg text-light-success dark:text-dark-success tabular-nums">' + d.m1Val + '</p>' +
+                '</div>' +
+                '<div class="p-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">' +
+                  '<p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + d.m2Label + '</p>' +
+                  '<p class="font-headline text-title-lg text-light-success dark:text-dark-success">' + d.m2Val + '</p>' +
+                '</div>' +
+              '</div>';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
